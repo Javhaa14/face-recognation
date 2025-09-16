@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Face Attendance System</title>
+</head>
+<body>
+    <h1>Face Attendance System</h1>
+
+    <!-- Video stream -->
+    <img src="{{ url_for('video_feed') }}" width="700" height="500" />
+
+    <form method="post" action="{{ url_for('login') }}">
+        <button type="submit">Login</button>
+    </form>
+
+    <form method="post" action="{{ url_for('logout') }}">
+        <button type="submit">Logout</button>
+    </form>
+
+    <h2>Register New User</h2>
+    <form method="post" action="{{ url_for('register') }}">
+        <label for="username">Username:</label>
+        <input id="username" name="username" required />
+        <button type="submit">Register</button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+</body>
+</html>
